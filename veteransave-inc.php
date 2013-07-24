@@ -1,0 +1,12 @@
+<!-- Include Template for Veteran Save -->
+
+<?php
+	// build INSERT query for Veteran
+	$query_insert_veteran = "INSERT INTO veteran (user_account_id, user_station_id, docs_reviewed, create_date, create_time, veteran_status_code, duplicate_record, veteran_firstname, veteran_middlename, veteran_lastname, veteran_suffix, veteran_ssn, veteran_gender_code, veteran_race, veteran_birth_date, veteran_death_date, veteran_marital_status, veteran_service_number, veteran_military_status, veteran_discharge_type_code, veteran_verification_method_code, veteran_capital_crime, veteran_person_interest, veteran_sexual_criminal, veteran_remarks) VALUES ('" . $uid . "', '" . $stid . "', '" . $docrev . "', '" . $createdate . "', '" .  $createtime . "', '" . $vetstatus . "', '" . $duplicateflag . "', '" . $vetfname . "', '" . $vetmname . "', '" . $vetlname . "', '" . $vetsuffix . "', '" . $vetssn . "', '" .  $vetgendercd . "', '" . $vetracecd . "', '" . $vetbdate . "', '" . $vetddate . "', '"  . $vetmaritalstatus . "', '" . $vetservicenumber . "', '" . $militarystatus . "', '" . $dischargetype . "', '". $verificationmethod . "', '" . $capitalcrime . "', '" . $personinterest . "', '" . $sexualcriminal . "', '" . $vetremarks .	"')";
+
+	// build UPDATE query for Veteran
+	$query_update_veteran = "UPDATE veteran SET user_station_id='" . $stid . "', docs_reviewed='" . $docrev . "', duplicate_record='" . $duplicateflag . "', veteran_firstname='" . $vetfname . "', veteran_middlename='" . $vetmname . "', veteran_lastname='" . $vetlname . "', veteran_suffix='" . $vetsuffix . "', veteran_ssn='" . $vetssn .  "', veteran_gender_code='" . $vetgendercd .  "', veteran_race='" . $vetracecd . "', veteran_birth_date='" . $vetbdate .  "', veteran_death_date='" . $vetddate .  "', veteran_marital_status='" . $vetmaritalstatus . "', veteran_service_number='" . $vetservicenumber .  "', veteran_military_status='" . $militarystatus . "', veteran_discharge_type_code='" . $dischargetype . "', veteran_verification_method_code='" . $verificationmethod . "', veteran_capital_crime='" . $capitalcrime . "', veteran_person_interest='" . $personinterest . "', veteran_sexual_criminal='" . $sexualcriminal .  "', veteran_remarks='" . $vetremarks . "' WHERE id='" . $vetid . "'";
+
+	// build DELETE query for Period of Service
+	$query_delete_pos = "DELETE FROM period_of_service WHERE veteran_id='" . $vetid . "'";
+?>

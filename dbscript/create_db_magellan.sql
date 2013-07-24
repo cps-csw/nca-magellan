@@ -1,0 +1,2 @@
+DROP DATABASE IF EXISTS magellan;
+CREATE DATABASE magellan;
