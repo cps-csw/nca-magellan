@@ -22,7 +22,6 @@ CREATE TABLE cemetery
   cemetery_phone varchar(24) NULL,
   cemetery_fax varchar(24) NULL,
   cemetery_email varchar(32) NULL,
-  cemetery_no_email tinyint(1) NOT NULL,
   cemetery_mail_address_line1 varchar(32) NULL,
   cemetery_mail_address_line2 varchar(32) NULL,
   cemetery_mail_address_city varchar(32) NULL,
