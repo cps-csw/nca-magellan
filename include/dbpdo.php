@@ -10,6 +10,8 @@ $dbh = "";
 try
 {
 	$dbh = new PDO($dbdsn, $dbuser, $dbpassword);
+	// Throw exceptions upon errors by default.
+	$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 }
 catch (PDOException $e)
 {

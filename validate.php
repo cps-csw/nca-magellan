@@ -67,14 +67,6 @@
 		
 			// Run SELECT query	against user_account
 			$stmt = $dbh->query($query_username);
-			if (!$stmt)
-			{
-				die ('Select Query Failed: ' . print_r($dbh->errorInfo(), TRUE));
-			}
-			else
-			{
-//				print("Select Query Successful <br /><br />");
-			}			
 	
 			// Get Value from selected row		
 			$row1 = $stmt->fetch();
@@ -131,14 +123,6 @@
 
 				// Run SELECT query	against user_profile
 				$stmt = $dbh->query($query_stationid);
-				if (!$stmt)
-				{
-					die ('Select Query Failed: ' . print_r($dbh->errorInfo(), TRUE));
-				}
-				else
-				{
-//					print("<br />Select Query Successful <br /><br />");
-				}			
 
 				// Get Value from selected row		
 				$row2 = $stmt->fetch();
