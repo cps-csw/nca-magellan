@@ -61,12 +61,11 @@
 	 		// Include MySQL server and Magellan database connection Include File
 			include "include/dbpdo.php";
 
-			// build SELECT query for username
-			// FIXME: SQL Injection
-			$query_username = "SELECT * FROM user_account WHERE username='" . $uname . "'";
-		
-			// Run SELECT query	against user_account
-			$stmt = $dbh->query($query_username);
+			// Build & execute SELECT query for username. Note that we use 
+			// placeholders to avoid any risk of SQL injection.
+			$query_username = "SELECT * FROM user_account WHERE username=?";
+			$stmt = $dbh->prepare($query_username);
+			$stmt->execute(array($uname));
 	
 			// Get Value from selected row		
 			$row1 = $stmt->fetch();
@@ -119,10 +118,11 @@
 				$_SESSION['user_name']=$row1['username'];
 
 				// build SELECT query for station_id and favorite color
-				$query_stationid = "SELECT * FROM user_profile WHERE user_account_id='" . $_SESSION['user_id'] . "'";
+				$query_stationid = "SELECT * FROM user_profile WHERE user_account_id=?";
 
 				// Run SELECT query	against user_profile
-				$stmt = $dbh->query($query_stationid);
+				$stmt = $dbh->prepare($query_stationid);
+				$stmt->execute(array($_SESSION['user_id']));
 
 				// Get Value from selected row		
 				$row2 = $stmt->fetch();
