@@ -7,8 +7,15 @@
 $(document).ready(function()
 {
 // Create standard date picker dialog
-	$('#dec-birth-date').datepicker();
-	$('#dec-death-date').datepicker();
+// But allow the user to easy change the year and month, mainly for birth date.
+	var datepicker_options =
+	{
+		changeMonth: true,
+		changeYear: true,
+		yearRange: "c-110:c+00"
+	};
+	$('#dec-birth-date').datepicker(datepicker_options);
+	$('#dec-death-date').datepicker(datepicker_options);
 
 // On Form Submit, verify required fields have value
 	$('.submit-error').hide();
