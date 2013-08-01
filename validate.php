@@ -59,16 +59,17 @@
 			$continue = 0;
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "./dbconnect-inc.php";
+			include "include/dbpdo.php";
 
 			// build SELECT query for username
+			// FIXME: SQL Injection
 			$query_username = "SELECT * FROM user_account WHERE username='" . $uname . "'";
 		
 			// Run SELECT query	against user_account
-			$result = mysql_query($query_username, $connection);
-			if (!$result)
+			$stmt = $dbh->query($query_username);
+			if (!$stmt)
 			{
-	    	die ('Select Query Failed: ' . mysql_error());
+				die ('Select Query Failed: ' . print_r($dbh->errorInfo(), TRUE));
 			}
 			else
 			{
@@ -76,11 +77,11 @@
 			}			
 	
 			// Get Value from selected row		
-			$row1 = mysql_fetch_array($result);
+			$row1 = $stmt->fetch();
 			if (!$row1)
 			{
-	    	print("No Rows Found" . mysql_error());
-	    	print("<br /><br />");
+				print("No Rows Found");
+				print("<br /><br />");
 			}
 			else
 			{
@@ -129,10 +130,10 @@
 				$query_stationid = "SELECT * FROM user_profile WHERE user_account_id='" . $_SESSION['user_id'] . "'";
 
 				// Run SELECT query	against user_profile
-				$result = mysql_query($query_stationid, $connection);
-				if (!$result)
+				$stmt = $dbh->query($query_stationid);
+				if (!$stmt)
 				{
-	    		die ('Select Query Failed: ' . mysql_error());
+					die ('Select Query Failed: ' . print_r($dbh->errorInfo(), TRUE));
 				}
 				else
 				{
@@ -140,11 +141,11 @@
 				}			
 
 				// Get Value from selected row		
-				$row2 = mysql_fetch_array($result);
+				$row2 = $stmt->fetch();
 				if (!$row2)
 				{
-	  	  	print("No Rows Found" . mysql_error());
-	    		print("<br /><br />");
+					print("No Rows Found");
+					print("<br /><br />");
 				}
 				else
 				{
@@ -175,7 +176,7 @@
 				print("<a class='btn' href='./index.php' >Try Again</a>");
 				print("</h3>");
 			}
-			mysql_close($connection);						
+			$dbh = null;
 		?>
 
 			    </div> <!-- well -->
