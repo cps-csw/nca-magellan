@@ -671,7 +671,7 @@
 						<td>
 							<label class="label">Decedent ID</label>
 							<p>
-								<input type="text" class="span3 name="decedent-id" value="(auto generated)" disabled>
+								<input type="text" class="span3" name="decedent-id" value="(auto generated)" disabled>
 							</p>
 						</td>
 						<td>
