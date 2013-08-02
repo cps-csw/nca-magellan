@@ -62,7 +62,7 @@
 				<?php
 					$uid = $_SESSION['user_id'];
 					$uname = $_SESSION['user_name'];
-					$footername = "Chuck Sylvester";
+//					$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 					$cid = $_GET['caseid'];
 
 					// build SELECT query for username
@@ -197,7 +197,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>

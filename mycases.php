@@ -61,7 +61,7 @@
 		<?php
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
-			$footername = "Chuck Sylvester";
+//			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 			
 			// build SELECT query for username
 			$query_get_mycases = "SELECT * FROM interment_case WHERE user_account_id='" . $uid . "' ORDER BY id ASC";
@@ -166,7 +166,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>

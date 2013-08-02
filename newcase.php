@@ -58,7 +58,7 @@
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
 			$ustation = $_SESSION['station_id'];
-			$footername = "Chuck Sylvester";
+//			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 			$cdate = date("Y-m-d");
 			$ctime = date("H:i:s", time());
 			$cstatuscode = "01";
@@ -1060,7 +1060,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>

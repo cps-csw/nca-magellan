@@ -47,7 +47,7 @@
 		<!-- ********** Landing Page Image ********** -->
 		<?php
 			$stationid = $_SESSION['station_id'];
-			$footername = "Chuck Sylvester";
+//			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 
 			switch ($stationid)
 			{
@@ -170,7 +170,7 @@
 		
  		<!-- Include footer Template Code from Include File -->
 		<?php
-			include "./footer-inc.php";
+			include "./include/footer-inc.php";
 		?>
 		
   </body>
