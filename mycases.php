@@ -62,33 +62,33 @@
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
 //			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
-			
-			// build SELECT query for username
-			$query_get_mycases = "SELECT * FROM interment_case WHERE user_account_id='" . $uid . "' ORDER BY id ASC";
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "./dbconnect-inc.php";
+			include "include/dbpdo.php";
 
 			// Create table and header row
 			print("<table id='myCases' class='table'>");
 			print("<thead>");
 			print("<tr>");
 			print("<th>Case ID</th>");
-      print("<th>Last Name</th>");
-      print("<th>First Name</th>");
-      print("<th>SSN</th>");
-      print("<th>Status</th>");
+			print("<th>Last Name</th>");
+			print("<th>First Name</th>");
+			print("<th>SSN</th>");
+			print("<th>Status</th>");
 			print("<th>Station</th>");
 			print("<th>User ID</th>");
 			print("</tr>");
-      print("</thead>");
-      print("<tbody>");
+			print("</thead>");
+			print("<tbody>");
 
 			// Run Select Query to Get all Cases
-			$result = mysql_query($query_get_mycases, $connection);
+			$query_get_mycases =
+				"SELECT * FROM interment_case WHERE user_account_id=? ORDER BY id ASC";
+			$stmt = $dbh->prepare($query_get_mycases);
+			$stmt->execute(array($uid));
 
 			// Loop through result set to build table			
-			while($row = mysql_fetch_array($result))
+			while($row = $stmt->fetch())
 			{
 				$declname = $row['decedent_lastname'];
 				$decfname = $row['decedent_firstname'];			
@@ -97,49 +97,40 @@
 				$stid = $row['user_station_id'];
 				$caseid = $row['id'];
 
-			// build SELECT query for case_status_value
-			$query_get_casestatusvalue = "SELECT case_status_value FROM case_status_code where case_status_code='" . $casestatus . "'";
+				// build SELECT query for case_status_value
+				$query_get_casestatusvalue = "SELECT case_status_value FROM case_status_code where case_status_code=?";
 
-			// Run SELECT query	against case_status_code table
-			$result_casestatusvalue = mysql_query($query_get_casestatusvalue, $connection);
-			if (!$result_casestatusvalue)
-			{
-	    	die ('CASE STATUS VALUE: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("CASE STATUS VALUE: Select Query Successful <br /><br />");
-			}			
+				// Get Value from selected row		
+				$stmt2 = $dbh->prepare($query_get_casestatusvalue);
+				$stmt2->execute(array($casestatus));
+				$row_casestatusvalue = $stmt2->fetch();
+				if (!$row_casestatusvalue)
+				{
+					print("case status value: No Rows Found");
+					print("<br /><br />");
+				}
+				else
+				{
+					//	print("CASE STATUS VALUE: Row Found <br />");
+				}			
 
-			// Get Value from selected row		
-			$row_casestatusvalue = mysql_fetch_array($result_casestatusvalue);
-			if (!$row_casestatusvalue)
-			{
-	    	print("case status value: No Rows Found" . mysql_error());
-  	  	print("<br /><br />");
-			}
-			else
-			{
-//				print("CASE STATUS VALUE: Row Found <br />");
-			}			
+				$cstatusvalue = $row_casestatusvalue['case_status_value'];
 
-			$cstatusvalue = $row_casestatusvalue['case_status_value'];
-
-	      print("<tr>");
-	      print("<td><a href='./editcase.php?caseid=$caseid'>0000$caseid</a></td>");
-  	    print("<td>$declname</td>");
-    	  print("<td>$decfname</td>");
-	      print("<td>$decssn</td>");
-  	    print("<td>$cstatusvalue</td>");
+				print("<tr>");
+				print("<td><a href='./editcase.php?caseid=$caseid'>0000$caseid</a></td>");
+				print("<td>$declname</td>");
+				print("<td>$decfname</td>");
+				print("<td>$decssn</td>");
+				print("<td>$cstatusvalue</td>");
 				print("<td>$stid</td>");
 				print("<td>$uname</td>");
-    	  print("</tr>");
-    	}
+				print("</tr>");
+			}
 	
 	    print("</tbody>");
   	  print("</table>");
 
-			mysql_close($connection);						
+			$dbh = null;
 		?>
 
 		<script>
