@@ -48,3 +48,25 @@ function getCaseStatusString($statusCode)
 	}
 }
 
+/**
+ * Returns the username for the given user ID. Throws PDOException if 
+ * unable to query the database. Returns "unknown" if the user ID does not 
+ * exist.
+ */
+function getUsername($userId)
+{
+	global $dbh;
+
+	$query_case_owner = "SELECT username FROM user_account WHERE id=?";
+	$stmt = $dbh->prepare($query_case_owner);
+	$stmt->execute(array($userId));
+	$row = $stmt->fetch();
+	if ($row)
+	{
+		return $row[0];
+	}
+	else
+	{
+		return "unknown";
+	}
+}
