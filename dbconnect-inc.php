@@ -12,10 +12,10 @@ include 'include/config.php';
 	}
 	else
 	{
-//		print("MySQL connection on localhost created <br /><br />");
+//		print("MySQL connection on $dbhost created <br /><br />");
 	}
 
-	$db_selected = mysql_select_db('magellan', $connection);
+	$db_selected = mysql_select_db($dbname, $connection);
 	if (!$db_selected)
 	{
 		die ('Can\'t use magellan : ' . mysql_error());
