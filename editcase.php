@@ -104,7 +104,6 @@
 			$cid = $_GET['caseid'];
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "dbconnect-inc.php";			
 			include "include/dbpdo.php";			
 			include "include/util.php";
 
