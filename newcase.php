@@ -61,68 +61,17 @@
 			$footername = "Chuck Sylvester";
 			$cdate = date("Y-m-d");
 			$ctime = date("H:i:s", time());
-			$cstatuscode = "01";
+			$cstatuscode = "01"; // magic value?
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "./dbconnect-inc.php";
+			include "include/dbpdo.php";
+			include "include/util.php";
 
 			// ********** Get User Station Name **********
-			// build SELECT query for station name
-			$query_get_station = "SELECT cemetery_name FROM cemetery where cemetery_station_number='" . $ustation . "'";
-
-			// Run SELECT query	against cemetery table
-			$result_station = mysql_query($query_get_station, $connection);
-			if (!$result_station)
-			{
-    		die ('STATION: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("STATION: Select Query Successful <br /><br />");
-			}			
-
-			// Get Value from selected row		
-			$row_station = mysql_fetch_array($result_station);
-			if (!$row_station)
-			{
-	    	print("STATION: No Rows Found" . mysql_error());
-  	  	print("<br /><br />");
-			}
-			else
-			{
-//				print("STATION: Row Found <br />");
-			}			
-
-			$cemeteryname = $ustation . "&nbsp;&nbsp;" . $row_station['cemetery_name'];
+			$cemeteryname = $ustation . "&nbsp;&nbsp;" . getCemeteryName($ustation);
 
 			// ********** Get Case Status Value **********
-			// build SELECT query for station name
-			$query_get_casestatus = "SELECT case_status_value FROM case_status_code where case_status_code='" . $cstatuscode . "'";
-
-			// Run SELECT query	against cemetery table
-			$result_get_casestatus = mysql_query($query_get_casestatus, $connection);
-			if (!$result_get_casestatus)
-			{
-    		die ('CASE STATUS: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("CASE STATUS: Select Query Successful <br /><br />");
-			}			
-
-			// Get Value from selected row		
-			$row_casestatus = mysql_fetch_array($result_get_casestatus);
-			if (!$row_casestatus)
-			{
-	    	print("CASE STATUS: No Rows Found" . mysql_error());
-  	  	print("<br /><br />");
-			}
-			else
-			{
-//				print("CASE STATUS: Row Found <br />");
-			}			
-
-			$cstatusvalue = $row_casestatus['case_status_value'];
+			$cstatusvalue = getCaseStatusString($cstatuscode);
 
 		?>
 
@@ -259,7 +208,7 @@
 						<td>
 							<label class="label">Decedent ID</label>
 							<p>
-								<input type="text" class="span3 name="decedent-id" value="(auto generated)" disabled>
+								<input type="text" class="span3" name="decedent-id" value="(auto generated)" disabled>
 							</p>
 						</td>
 						<td>

@@ -59,28 +59,20 @@
 			$continue = 0;
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "./dbconnect-inc.php";
+			include "include/dbpdo.php";
 
-			// build SELECT query for username
-			$query_username = "SELECT * FROM user_account WHERE username='" . $uname . "'";
-		
-			// Run SELECT query	against user_account
-			$result = mysql_query($query_username, $connection);
-			if (!$result)
-			{
-	    	die ('Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("Select Query Successful <br /><br />");
-			}			
+			// Build & execute SELECT query for username. Note that we use 
+			// placeholders to avoid any risk of SQL injection.
+			$query_username = "SELECT * FROM user_account WHERE username=?";
+			$stmt = $dbh->prepare($query_username);
+			$stmt->execute(array($uname));
 	
 			// Get Value from selected row		
-			$row1 = mysql_fetch_array($result);
+			$row1 = $stmt->fetch();
 			if (!$row1)
 			{
-	    	print("No Rows Found" . mysql_error());
-	    	print("<br /><br />");
+				print("No Rows Found");
+				print("<br /><br />");
 			}
 			else
 			{
@@ -126,25 +118,18 @@
 				$_SESSION['user_name']=$row1['username'];
 
 				// build SELECT query for station_id and favorite color
-				$query_stationid = "SELECT * FROM user_profile WHERE user_account_id='" . $_SESSION['user_id'] . "'";
+				$query_stationid = "SELECT * FROM user_profile WHERE user_account_id=?";
 
 				// Run SELECT query	against user_profile
-				$result = mysql_query($query_stationid, $connection);
-				if (!$result)
-				{
-	    		die ('Select Query Failed: ' . mysql_error());
-				}
-				else
-				{
-//					print("<br />Select Query Successful <br /><br />");
-				}			
+				$stmt = $dbh->prepare($query_stationid);
+				$stmt->execute(array($_SESSION['user_id']));
 
 				// Get Value from selected row		
-				$row2 = mysql_fetch_array($result);
+				$row2 = $stmt->fetch();
 				if (!$row2)
 				{
-	  	  	print("No Rows Found" . mysql_error());
-	    		print("<br /><br />");
+					print("No Rows Found");
+					print("<br /><br />");
 				}
 				else
 				{
@@ -175,7 +160,7 @@
 				print("<a class='btn' href='./index.php' >Try Again</a>");
 				print("</h3>");
 			}
-			mysql_close($connection);						
+			$dbh = null;
 		?>
 
 			    </div> <!-- well -->
