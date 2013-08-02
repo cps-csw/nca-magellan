@@ -169,13 +169,10 @@
 				</form>
 		</div>  <!-- /container -->
 
-		<!-- ********** New HTML5 tag: footer ********** -->
-		<div class="container">
-			<hr />
-			<footer>
-  			<p>Copyright (c) 2013 by Chuck Sylvester</p>
-			</footer>
-		</div>
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
 		
   </body>
 </html>

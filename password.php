@@ -111,5 +111,11 @@
 		    </div> <!-- span12 -->
     	</div> <!-- row -->
     </div> <!-- /container -->
+
+ 		<!-- Include footer Template Code from Include File -->
+		<?php
+			include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

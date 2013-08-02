@@ -47,5 +47,11 @@
    		<p>This diagram shows the client and server side technology stack.</p>
 			<img src="./image/TechnologyStack.png" alt="Cemetery Structure" width="720" height=" width=540"">
     </div> <!-- /container -->
+
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

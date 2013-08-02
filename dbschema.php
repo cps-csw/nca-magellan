@@ -47,5 +47,11 @@
    		<p>This diagram shows the NCA Magellan Database Schema.</p>
 			<img src="./image/dbschema.png" alt="Cemetery Structure" width="720" height=" width=540"">
     </div> <!-- /container -->
+
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

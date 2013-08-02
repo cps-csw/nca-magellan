@@ -46,5 +46,11 @@
    		<p>This diagram shows the Entities and Relationships that comprise the Scheduling Module.</p>
 			<img src="./image/ScheduleStructure.png" alt="Schedule Structure" width="720" height="540"">
     </div> <!-- /container -->
+
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

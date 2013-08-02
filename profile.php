@@ -44,7 +44,6 @@
 		<?php
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
-			$footername = "Chuck Sylvester";
 			
 			// build SELECT query for username
 			$query_get_profile = "SELECT * FROM user_profile WHERE user_account_id='" . $uid . "'";
@@ -247,10 +246,9 @@
 				</form>
 		</div>  <!-- /container -->
 
-		<!-- ********** New HTML5 tag: footer ********** -->
- 		<!-- Include Footer Template Code from Include File -->
- 		<?php
-		  include "./footer-inc.php";
+ 		<!-- Include footer Template Code from Include File -->
+		<?php
+			include "./include/footer-inc.php";
 		?>
 		
   </body>

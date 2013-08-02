@@ -494,15 +494,13 @@
 				<li>Washington, DC  20420</li>
 			</ul>
 
+			<hr />
 		</div>
 
-		<!-- New HTML5 tag: footer -->
-		<div class="container">
-			<hr />
-			<footer>
-  			<p>Copyright (c) 2013 by Chuck Sylvester</p>
-			</footer>
-		</div>
+ 		<!-- Include footer Template Code from Include File -->
+		<?php
+			include "./include/footer-inc.php";
+		?>
 		
   </body>
 </html>

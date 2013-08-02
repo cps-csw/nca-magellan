@@ -12,7 +12,7 @@
     <link href="./bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
 
   	<style type="text/css">
-  		body	{	padding-top: 60px;
+  		body	{	padding-top: 20px;
   						padding-bottom: 20px;
   						background-color: white;	}
   	</style>
@@ -224,6 +224,7 @@
           </tr>
         </tbody>
       </table>
+
       <hr />
       <ul class="pager">
       	<li class="previous">
@@ -232,16 +233,13 @@
 				<li class="next">
         	<a href="#">Next &rarr;</a>
         </li>
-      </ul>      
-      
-<!-- ********************** Table ******************** -->
+      </ul>
 
 		</div>
-
+		
  		<!-- Include footer Template Code from Include File -->
 		<?php
-			$name = "Chuck Sylvester";
-			include "./footer.php";
+			include "./include/footer-inc.php";
 		?>
 		
   </body>

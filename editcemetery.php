@@ -607,8 +607,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
- 			$name="Chuck Sylvester";
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>

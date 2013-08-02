@@ -47,5 +47,11 @@
    		<p>UML Sequence Diagram showing consumer/provider interaction to request/receive FNOD information.</p>
 			<img src="./image/WebServiceFNOD.png" alt="Cemetery Structure" width="720" height=" width=540"">
     </div> <!-- /container -->
+
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

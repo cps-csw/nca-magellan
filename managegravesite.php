@@ -56,7 +56,6 @@
 			$uname = $_SESSION['user_name'];
 			$stid = $_SESSION['station_id'];
 			$cemetery = $_GET['cem'];
-			$footername = "Chuck Sylvester";
 
 			// If no cemetery/station passed in, set to user station
 			if(!$cemetery || $cemetery == '0')
@@ -210,7 +209,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 				
   </body>

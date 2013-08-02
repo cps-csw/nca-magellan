@@ -47,5 +47,11 @@
    		<p>This diagram shows the overall organization of cemetery sites.</p>
 			<img src="./image/CemeteryStructure.png" alt="Cemetery Structure" width="720" height="540"">
     </div> <!-- /container -->
+
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

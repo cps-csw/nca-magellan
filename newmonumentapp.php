@@ -272,7 +272,6 @@
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
 			$ustation = $_SESSION['station_id'];
-			$footername = "Chuck Sylvester";
 			$selectedcase = $_POST['option-case'];
 			
 			$action = $_POST['submit'];			
@@ -912,7 +911,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>
