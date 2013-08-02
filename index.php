@@ -97,13 +97,10 @@
     	</div> <!-- row -->
     </div> <!-- /container -->
 
-		<div class="container">
-			<br />
-			<footer>
-				<?php
-					print("<p style='color:darkslategray;font-size:small'>Copyright (c) 2013 by Chuck Sylvester</p>");
-				?>
-			</footer>
-		</div>
+ 		<!-- Include Footer Template Code from Include File -->
+ 		<?php
+		  include "./include/footer-inc.php";
+		?>
+
   </body>
 </html>

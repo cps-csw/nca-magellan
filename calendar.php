@@ -49,7 +49,7 @@
 		// Variables
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
-			$footername = "Chuck Sylvester";
+//			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 			$cid = $_GET['caseid'];
 			$stid = $_SESSION['station_id'];
 			$calyear = $_GET['y'];
@@ -727,7 +727,7 @@
 <!-- ********************** Footer ******************** -->
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>

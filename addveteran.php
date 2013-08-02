@@ -44,7 +44,7 @@
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
 			$ustation = $_SESSION['station_id'];
-			$footername = "Chuck Sylvester";
+//			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 			$createdate = date("Y-m-d");
 			$createtime = date("H:i:s", time());
 			$vetstatus = "01";
@@ -98,15 +98,6 @@
 								&nbsp;<input type="text" class="span2" name="create-time-ro" value="<?php print($createtime); ?>" disabled>
 							</p>
 						</td>
-
-<!-- (don't need here, since we check docs for decedent and also have similar section below in eligibility)
-						<td>
-							&nbsp;&nbsp;
-							<label class="checkbox">
-		  			  	<input type="checkbox" name="documents-reviewed" value="reviewed">Documents Reviewed
-		  			  </label>
-		  			</td>
--->
 					</tr>
 				</table>
 
@@ -599,7 +590,7 @@
 
  		<!-- Include Footer Template Code from Include File -->
  		<?php
-		  include "./footer-inc.php";
+		  include "./include/footer-inc.php";
 		?>
 		
   </body>
