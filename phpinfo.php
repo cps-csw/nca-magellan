@@ -36,7 +36,7 @@
 		?>
 
 		<div class="container">
-			<h1>PHP Info</h1>
+			<h1>PHP Information</h1>
 			<br />
 
 			<table border="1" class="table">
@@ -61,7 +61,7 @@
 			</table>
 
 			<br />
-			<h1>MY Session Variables</h1>
+			<h1>NCA Magellan Session Variables</h1>
 			<br />
 
 			<table border="1" class="table">
@@ -84,6 +84,10 @@
 					</tr>
 				</tbody>
 			</table>
+			
+			<br />
+			<?php phpinfo(); ?>
+
 		</div>
 	</body>
 </html>
