@@ -104,28 +104,21 @@
 			$cid = $_GET['caseid'];
 
 	 		// Include MySQL server and Magellan database connection Include File
-			include "./dbconnect-inc.php";			
+			include "dbconnect-inc.php";			
+			include "include/dbpdo.php";			
+			include "include/util.php";
 
 			// build SELECT query for Interment Case
-			$query_get_case = "SELECT * FROM interment_case WHERE id='" . $cid . "'";
-
-			// Run SELECT query	
-			$result = mysql_query($query_get_case, $connection);
-			if (!$result)
-			{
-    		die ('Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("Select Query Successful... ");
-			}			
+			$query_get_case = "SELECT * FROM interment_case WHERE id=?";
+			$stmt = $dbh->prepare($query_get_case);
+			$stmt->execute(array($cid));
 	
 			// Get Value from selected row		
-			$row = mysql_fetch_array($result);
+			$row = $stmt->fetch();
 			if (!$row)
 			{
-	    	print("No Rows Found, try a lower case id number" . mysql_error());
-	    	die("<body /><html />");
+				print("No Rows Found, try a lower case id number");
+				die("<body /><html />");
 			}
 			else
 			{
@@ -211,229 +204,71 @@
 
 			$cremarks = $row['case_remarks'];
 
-			// build SELECT query for case owner name
-			$query_get_ownername = "SELECT username FROM user_account where id='" . $caseownerid . "'";
+			$caseownername = getUsername($caseownerid);
+			$cstatusvalue = getCaseStatusString($cstatus);
 
-				// Run SELECT query	against cemetery table
-				$result_ownername = mysql_query($query_get_ownername, $connection);
-				if (!$result_ownername)
-				{
-	    		die ('OWNERNAME: Select Query Failed: ' . mysql_error());
-				}
-				else
-				{
-//					print("OWNERNAME: Select Query Successful <br /><br />");
-				}			
-
-				// Get Value from selected row		
-				$row_ownername = mysql_fetch_array($result_ownername);
-				if (!$row_ownername)
-				{
-		    	print("OWNERNAME: No Rows Found" . mysql_error());
-	  	  	print("<br /><br />");
-				}
-				else
-				{
-//					print("OWNERNAME: Row Found <br />");
-				}			
-
-				$caseownername = $row_ownername['username'];
-
-			// build SELECT query for case_status_value
-			$query_get_casestatusvalue = "SELECT case_status_value FROM case_status_code where case_status_code='" . $cstatus . "'";
-
-				// Run SELECT query	against cemetery table
-				$result_casestatusvalue = mysql_query($query_get_casestatusvalue, $connection);
-				if (!$result_casestatusvalue)
-				{
-	    		die ('CASE STATUS VALUE: Select Query Failed: ' . mysql_error());
-				}
-				else
-				{
-//					print("CASE STATUS VALUE: Select Query Successful <br /><br />");
-				}			
-
-				// Get Value from selected row		
-				$row_casestatusvalue = mysql_fetch_array($result_casestatusvalue);
-				if (!$row_casestatusvalue)
-				{
-		    	print("case status value: No Rows Found" . mysql_error());
-	  	  	print("<br /><br />");
-				}
-				else
-				{
-//					print("CASE STATUS VALUE: Row Found <br />");
-				}			
-
-				$cstatusvalue = $row_casestatusvalue['case_status_value'];
-
-			// build SELECT query for station name
-			$query_get_station = "SELECT cemetery_name FROM cemetery where cemetery_station_number='" . $stid . "'";
-
-				// Run SELECT query	against cemetery table
-				$result_station = mysql_query($query_get_station, $connection);
-				if (!$result_station)
-				{
-	    		die ('STATION: Select Query Failed: ' . mysql_error());
-				}
-				else
-				{
-//					print("STATION: Select Query Successful <br /><br />");
-				}			
-
-				// Get Value from selected row		
-				$row_station = mysql_fetch_array($result_station);
-				if (!$row_station)
-				{
-		    	print("STATION: No Rows Found" . mysql_error());
-	  	  	print("<br /><br />");
-				}
-				else
-				{
-//					print("STATION: Row Found <br />");
-				}			
-
-				$cemeteryname = $stid . "&nbsp;&nbsp;" . $row_station['cemetery_name'];
+			$cemeteryname = $stid . "&nbsp;&nbsp;" . getCemeteryName($stid);
 
 			// ******************** Get Case Transactions ********************
 			// build SELECT query for Case Transactions
-			$query_get_casetransaction = "SELECT * FROM case_transaction WHERE interment_case_id='" . $cid . "' ORDER BY trans_date ASC, trans_time ASC";
-
-			// Run SELECT query
-			$result_casetransaction = mysql_query($query_get_casetransaction, $connection);
-			if (!$result_casetransaction)
-			{
-    		die ('GETCASETRANSACTION: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("GETCASETRANSACTION: Select Query Successful... ");
-			}			
+			$query_get_casetransaction =
+				"SELECT case_transaction.*,user_account.username FROM case_transaction " .
+				"LEFT JOIN user_account ON user_account.id = case_transaction.user_account_id " .
+				"WHERE interment_case_id=? ORDER BY trans_date ASC, trans_time ASC";
+			$stmt_history = $dbh->prepare($query_get_casetransaction);
+			$stmt_history->execute(array($cid));
 
 			// ******************** Get Assigned Veteran (if exists)********************
 			// build SELECT query for assigned Veteran
-			$query_get_decedentveteran = "SELECT veteran_id FROM decedent_veteran WHERE interment_case_id='" . $cid . "'";
-
-			// Run SELECT query
-			$result_get_decedentveteran = mysql_query($query_get_decedentveteran, $connection);
-			if (!$result_get_decedentveteran)
-			{
-    		die ('DEC VETERAN: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("DEC VETERAN: Select Query Successful... ");
-			}
+			$query_get_decedentveteran = "SELECT veteran_id FROM decedent_veteran WHERE interment_case_id=?";
+			$stmt_decedentveteran = $dbh->prepare($query_get_decedentveteran);
+			$stmt_decedentveteran->execute(array($cid));
 
 			// ******************** Get Schedule Events ********************
 			// build SELECT query for Schedule Events
-			$query_get_event = "SELECT * FROM event WHERE case_id='" . $cid . "'";
-
-			// Run SELECT query
-			$result_event = mysql_query($query_get_event, $connection);
-			if (!$result_event)
-			{
-    		die ('Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("GetEvent: Select Query Successful... ");
-			}
+			$query_get_event = "SELECT * FROM event WHERE case_id=?";
+			$stmt_event = $dbh->prepare($query_get_event);
+			$stmt_event->execute(array($cid));
 
 			// ******************** Get Decedent Gravesite record (if exists) ***********************
 			// *** All we need now is id so we can pull up details about the gravesite
 			// *** to display in Edit Case record. Other details are shown on assign gravesites page
 			// **************************************************************************************
 			
-			// build SELECT query for Decedent Gravesite
-			$query_get_decedentgravesite = "SELECT gravesite_id FROM decedent_gravesite WHERE case_id='" . $cid . "'";
-
-			// Run SELECT query
-			$result_decedentgravesite = mysql_query($query_get_decedentgravesite, $connection);
-			if (!$result_decedentgravesite)
-			{
-    		die ('DECEDENT GRAVESITE: Select Query Failed: ' . mysql_error());
-			}
-			else
-			{
-//				print("DECEDENT GRAVESITE: Select Query Successful... ");
-			}
-	
-			// Get Value from selected row		
-			$row_decedentgravesite = mysql_fetch_array($result_decedentgravesite);
-			if (!$row_decedentgravesite)
-			{
-//	    	print("DECEDENT_GRAVESITE: No Rows Found, gravesite not assigned... " . mysql_error());
-					$gravesite_assigned = 0;
-			}
-			else
+			$gravesite = getCaseGravesite($cid);
+			if ($gravesite)
 			{
 //				print("DECEDENT_GRAVESITE: Row Found... ");
-					$decgravesiteid = $row_decedentgravesite['gravesite_id'];
-					$gravesite_assigned = 1;
+				$gravesitename = $gravesite['gravesite_name'];
+				$cemstationnumber = $gravesite['cem_station_number'];
+				$cemgroundsname = $gravesite['cem_grounds_name'];
+				$cemsectionname = $gravesite['cem_section_name'];
+				$cemrowname = $gravesite['cem_row_name'];
+				$gravesitetype = $gravesite['gravesite_type'];
+				$gravesitestatus = $gravesite['gravesite_status'];
+
+				switch($gravesitestatus)
+				{
+				case "01":
+					$sitestatusvalue="Available";
+					break;
+				case "02":
+					$sitestatusvalue="Reserved";
+					break;
+				case "03":
+					$sitestatusvalue="Scheduled";
+					break;
+				case "04":
+					$sitestatusvalue="Occupied";
+					break;
+				case "05":
+					$sitestatusvalue="Undeveloped";
+					break;
+				default:
+					$sitestatusvalue="Unknown";
+				}
 			}
 
-			// ********** Get GRAVESITE records for selected Cemtery *******************
-			// *** Only need to do this if Case has a gravesite assigned
-			// *** Otherwise, this section of Interment Case screen will be blank
-			// *************************************************************************
-
-			if($gravesite_assigned)
-			{
-				// build SELECT query for gravesite
-				$query_get_gravesite = "SELECT * FROM gravesite where id='" . $decgravesiteid . "'";
-
-				// Run SELECT query	against cemetery table
-				$result_gravesite = mysql_query($query_get_gravesite, $connection);
-				if (!$result_gravesite)
-				{
-		    	die ('GRAVESITE: Select Query Failed: ' . mysql_error());
-				}
-				else
-				{
-//					print("GRAVESITE: Select Query Successful <br /><br />");
-				}
-				
-				// Get Value from selected row		
-				$row_gravesite = mysql_fetch_array($result_gravesite);
-				if (!$row_gravesite)
-				{
-	  	  	print("GRAVESITE: No Rows Found" . mysql_error());
- 		  		print("<br /><br />");
-				}
-				else
-				{			
-					$gravesitename = $row_gravesite['gravesite_name'];
-					$cemstationnumber = $row_gravesite['cem_station_number'];
-					$cemgroundsname = $row_gravesite['cem_grounds_name'];
-					$cemsectionname = $row_gravesite['cem_section_name'];
-					$cemrowname = $row_gravesite['cem_row_name'];
-					$gravesitetype = $row_gravesite['gravesite_type'];
-					$gravesitestatus = $row_gravesite['gravesite_status'];
-
-					switch($gravesitestatus)
-					{
-					case "01":
-					  $sitestatusvalue="Available";
-					  break;
-					case "02":
-					  $sitestatusvalue="Reserved";
-					  break;
-					case "03":
-					  $sitestatusvalue="Scheduled";
-					  break;
-					case "04":
-					  $sitestatusvalue="Occupied";
-					  break;
-					case "05":
-					  $sitestatusvalue="Undeveloped";
-					  break;
-					default:
-					  $sitestatusvalue="Unknown";
-					}
-				
-				}	
-			}
 		?>
 
     <!-- Page Header -->
@@ -521,10 +356,10 @@
 			<?php
 				$case_trans_rows = 0;
 				
-				while ($row_casetransaction = mysql_fetch_array($result_casetransaction))
+				while ($row_casetransaction = $stmt_history->fetch())
 				{
 					$caseid = $row_casetransaction['interment_case_id'];
-					$userid = $row_casetransaction['user_account_id'];
+					$transusername = $row_casetransaction['username'];
 					$transcode = $row_casetransaction['trans_type_code'];
 					$transdate = $row_casetransaction['trans_date'];
 					$transtime = $row_casetransaction['trans_time'];
@@ -562,35 +397,6 @@
 					  $transvalue = 'Undefined Transaction Type';
 					}
 
-// ******** Display Account User Name for each Case Transaction ********
-					// build SELECT query for case owner name
-					$query_get_username = "SELECT username FROM user_account where id='" . $userid . "'";
-
-					// Run SELECT query	against cemetery table
-					$result_username = mysql_query($query_get_username, $connection);
-					if (!$result_username)
-					{
-		    		die ('ACCOUNT USERNAME: Select Query Failed: ' . mysql_error());
-					}
-					else
-					{
-//						print("ACCOUNT USERNAME: Select Query Successful <br /><br />");
-					}			
-
-					// Get Value from selected row		
-					$row_username = mysql_fetch_array($result_username);
-					if (!$row_username)
-					{
-		    		print("OWNERNAME: No Rows Found" . mysql_error());
-	  	  		print("<br /><br />");
-					}
-					else
-					{
-//						print("OWNERNAME: Row Found <br />");
-					}			
-
-					$transusername = $row_username['username'];
-
 // ******** Show Case Status Value based on Case Status Code (make this table driven) ********
 					switch ($statuscode)
 					{
@@ -627,7 +433,6 @@
 					print("</tr>");
 				}
 
-//				mysql_close($connection);						
 				?>
 
 					</tbody>
@@ -824,10 +629,10 @@
 			<?php
 					
 				// Get Value from selected row		
-				$row_decedentveteran = mysql_fetch_array($result_get_decedentveteran);
+				$row_decedentveteran = $stmt_decedentveteran->fetch();
 				if (!$row_decedentveteran)
 				{
-//	  	  	print("DECEDENT_VETERAN: No Rows Found, gravesite not assigned... " . mysql_error());
+//	  	  	print("DECEDENT_VETERAN: No Rows Found, gravesite not assigned... ");
 					$veteran_assigned = 0;
 				}
 				else
@@ -845,24 +650,15 @@
 				if($veteran_assigned)
 				{				
 					// build SELECT query for veteran (only need handful of fields... change code later)
-					$query_get_veteran = "SELECT * FROM veteran where id='" . $decveteranid . "'";
+					$query_get_veteran = "SELECT * FROM veteran where id=?";
+					$stmt_veteran = $dbh->prepare($query_get_veteran);
+					$stmt_veteran->execute(array($decveteranid));
 
-					// Run SELECT query	against veteran table
-					$result_veteran = mysql_query($query_get_veteran, $connection);
-					if (!$result_veteran)
-					{
-			    	die ('VETERAN: Select Query Failed: ' . mysql_error());
-					}
-					else
-					{
-//						print("VETERAN: Select Query Successful <br /><br />");
-					}
-				
 					// Get Value from selected row		
-					$row_veteran = mysql_fetch_array($result_veteran);
+					$row_veteran = $stmt_veteran->fetch();
 					if (!$row_veteran)
 					{
-	  		  	die('Assigned Veteran record not found in veteran table... database integrity error' . mysql_error());
+						die('Assigned Veteran record not found in veteran table... database integrity error');
 					}
 					else
 					{
@@ -901,8 +697,6 @@
 					print("<td>" . $vetssn . "</td>");
 					print("<td>" . $vetstatusvalue	 . "</td>");
 					print("</tr>");
-
-					mysql_close($connection);
 				}
 				else
 				{
@@ -1489,7 +1283,7 @@
 
 			<!-- Loop through result set to build table -->
 			<?php
-				while ($row_event = mysql_fetch_array($result_event))
+				while ($row_event = $stmt_event->fetch())
 				{
 					$eventdate = $row_event['event_year'] . "-" . $row_event['event_month'] . "-" . $row_event['event_day'];
 					$eventtime = $row_event['event_time'];
@@ -1523,7 +1317,6 @@
 					print("<td>" . $eventresource . "</td>");
 					print("</tr>");
 				}
-//				mysql_close($connection);						
 				?>
 					<tr class="warning">
 						<td>
@@ -1578,7 +1371,7 @@
 						</td>
 
 						<?php
-							if($gravesite_assigned)
+							if($gravesite)
 							{
 								print("<td>$cemstationnumber</td>");
 								print("<td>$cemgroundsname</td>");

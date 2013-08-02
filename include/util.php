@@ -70,3 +70,24 @@ function getUsername($userId)
 		return "unknown";
 	}
 }
+
+/**
+ * Returns an array of all gravesite info for the given case. The array keys are 
+ * just the column names in the gravesite table. Throws PDOException if unable 
+ * to query the database. Returns FALSE if no gravesite could be found for the 
+ * case.
+ */
+function getCaseGravesite($caseId)
+{
+	global $dbh;
+
+	$query_get_gravesite = 
+		"SELECT decedent_gravesite.gravesite_id,gravesite.* FROM decedent_gravesite " .
+		"LEFT JOIN gravesite ON gravesite.id = decedent_gravesite.gravesite_id " .
+		"WHERE decedent_gravesite.case_id=?";
+	$stmt = $dbh->prepare($query_get_gravesite);
+	$stmt->execute(array($caseId));
+
+	return $stmt->fetch();
+}
+
