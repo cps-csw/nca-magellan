@@ -16,12 +16,14 @@
 
   	<style type="text/css">
   		body		{	padding-top: 60px;
-  							padding-bottom: 20px;
-  							background-color: <?php print($_SESSION['fav_color']); ?>;	}
-			.submit-error, .decedent-fname-error, .decedent-lname-error,
-			.decedent-ssn-error	{	color: red;
-														padding-left: 10px;
-														padding-right: 10px;	}
+			padding-bottom: 20px;
+			background-color: <?php print($_SESSION['fav_color']); ?>;	}
+		.submit-error, .decedent-fname-error, .decedent-lname-error,
+		.decedent-ssn-error	{	color: red;
+			padding-left: 10px;
+			padding-right: 10px;	}
+		/* Color the file rows in Documents and Images */
+		#docupload tbody tr { background-color: rgb(252, 248, 227) }
   	</style>
   	
 		<!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
@@ -1412,7 +1414,13 @@
 				</table>
 
 				<hr />
-				<label>Documents and Images</label>
+				<div id="docupload">
+				<h4>Documents and Images</h4>
+<?php
+	// NOTE WELL: this is purely prototype code! It is not designed for security 
+	// or long-term maintenance. It should probably all be re-written before 
+	// anything goes into production.
+?>
 				<table class="table">
 					<thead>
 					<tr>
@@ -1424,21 +1432,21 @@
 					</tr>
 					</thead>
 					<tbody>
-					<tr class="warning">
+					<tr>
 						<td><a href ="./document/NCA_Facts.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
 						<td>NCA Facts</td>
 						<td>NCA_Facts.pdf</td>
 						<td>72 KB</td>
 						<td>2013-05-10</td>
 					</tr>
-					<tr class="warning">
+					<tr>
 						<td><a href ="./document/VA40-0247.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
 						<td>PMC Request Form</td>
 						<td>VA40-0247.pdf</td>
 						<td>564 KB</td>
 						<td>2013-05-10</td>
 					</tr>
-					<tr class="warning">
+					<tr>
 						<td><a href ="./image/ncalogo-225x225.jpg" target="blank" class="btn btn-mini btn-info "><i class="icon-picture"></i></a></td>
 						<td>NCA Logo</td>
 						<td>ncalogo-225-225.jpg</td>
@@ -1447,6 +1455,53 @@
 					</tr>
 					</tbody>
 				</table>
+				<input id="fileupload" type="file" name="files[]" data-url="fileupload/" multiple>
+				<!-- For IE support -->
+				<script src="bootstrap/js/jquery.iframe-transport.js"></script>
+				<script src="bootstrap/js/jquery.fileupload.js"></script>
+				<script>
+					function addPendingRow(data) {
+						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="filesize"></td><td class="dateadded"></td></tr>');
+						row.find('.filename').text(data.files[0].name);
+						var button = $('<button/>').text('Upload').on('click', function() {
+							data.context = $('<p/>').text('Uploading').replaceAll($(this));
+							data.submit();
+						});
+						row.find('.dateadded').html(button);
+						$('#docupload').find('tbody').append(row);
+					}
+					$(document).ready(function () {
+						$('#fileupload').fileupload({
+							dataType: 'json',
+							add: function (e, data) {
+								addPendingRow(data);
+							},
+							done: function (e, data) {
+								// Simple function to pad to 2 digits.
+								function pad(n) { return n<10 ? '0'+n : n }
+								var now = new Date();
+								var uploadDate =
+									now.getFullYear() + '-' + 
+									pad(now.getMonth()+1) + '-' +
+									pad(now.getDate());
+								data.context.text(uploadDate);
+							}
+						});
+						$('#fileupload').addClass('fileupload-processing');
+						$.ajax({
+							// Uncomment the following to send cross-domain cookies:
+							//xhrFields: {withCredentials: true},
+							url: $('#fileupload').fileupload('option', 'url'),
+							dataType: 'json',
+							context: $('#fileupload')[0]
+						}).always(function () {
+							$(this).removeClass('fileupload-processing');
+						}).done(function (result) {
+							console.log(result);
+						});
+					});
+				</script>
+				</div>
 
 			</div>
 
