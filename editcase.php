@@ -1427,7 +1427,6 @@
 						<th>View</th>
 						<th>Title</th>
 						<th>Filename</th>
-						<th>File Size</th>
 						<th>Date Added</th>
 					</tr>
 					</thead>
@@ -1436,21 +1435,18 @@
 						<td><a href ="./document/NCA_Facts.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
 						<td>NCA Facts</td>
 						<td>NCA_Facts.pdf</td>
-						<td>72 KB</td>
 						<td>2013-05-10</td>
 					</tr>
 					<tr>
 						<td><a href ="./document/VA40-0247.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
 						<td>PMC Request Form</td>
 						<td>VA40-0247.pdf</td>
-						<td>564 KB</td>
 						<td>2013-05-10</td>
 					</tr>
 					<tr>
 						<td><a href ="./image/ncalogo-225x225.jpg" target="blank" class="btn btn-mini btn-info "><i class="icon-picture"></i></a></td>
 						<td>NCA Logo</td>
 						<td>ncalogo-225-225.jpg</td>
-						<td>20 KB</td>
 						<td>2013-05-14</td>
 					</tr>
 					</tbody>
@@ -1461,7 +1457,7 @@
 				<script src="bootstrap/js/jquery.fileupload.js"></script>
 				<script>
 					function addPendingRow(data) {
-						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="filesize"></td><td class="dateadded"></td></tr>');
+						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
 						row.find('.filename').text(data.files[0].name);
 						var button = $('<button/>').text('Upload').on('click', function() {
 							data.context = $('<p/>').text('Uploading').replaceAll($(this));
