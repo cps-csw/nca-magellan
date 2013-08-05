@@ -94,7 +94,7 @@
 			  $home_image_height="401";
 			  break;
 			case 101:
-			  $home_image_src="./image/101_ncso-940x462.jpg";
+			  $home_image_src="./image/852_jeffersonbarracks-940x416.jpg";
 			  $home_image_alt="Jefferson Barracks National Cemetery, MO";
 			  $home_image_width="940";
 			  $home_image_height="462";
