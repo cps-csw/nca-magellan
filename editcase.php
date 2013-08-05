@@ -270,6 +270,11 @@
 				}
 			}
 
+			// ******************** Get Document Metadata ********************
+			$stmt_document = $dbh->prepare(
+				"SELECT title, filename, DATE_FORMAT(date_added,'%Y-%m-%d') AS date_added FROM document WHERE caseid = ?");
+			$stmt_document->execute(array($cid));
+
 		?>
 
     <!-- Page Header -->
@@ -1431,24 +1436,18 @@
 					</tr>
 					</thead>
 					<tbody>
-					<tr>
-						<td><a href ="./document/NCA_Facts.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>NCA Facts</td>
-						<td>NCA_Facts.pdf</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr>
-						<td><a href ="./document/VA40-0247.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>PMC Request Form</td>
-						<td>VA40-0247.pdf</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr>
-						<td><a href ="./image/ncalogo-225x225.jpg" target="blank" class="btn btn-mini btn-info "><i class="icon-picture"></i></a></td>
-						<td>NCA Logo</td>
-						<td>ncalogo-225-225.jpg</td>
-						<td>2013-05-14</td>
-					</tr>
+<?php
+					while ($row_document = $stmt_document->fetch())
+					{
+						// TODO: add a delete button
+						print('<tr>');
+						print('<td><a href="fileupload/files/' . $row_document['filename'] . '" target="blank" class="btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
+						print('<td>' . $row_document['title'] . '</td>');
+						print('<td>' . $row_document['filename'] . '</td>');
+						print('<td>' . $row_document['date_added'] . '</td>'); // TODO: only date
+						print('</tr>');
+					}
+?>
 					</tbody>
 				</table>
 				<input id="fileupload" type="file" name="files[]" data-url="fileupload/" multiple>
@@ -1459,6 +1458,7 @@
 					function addPendingRow(data) {
 						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
 						row.find('.filename').text(data.files[0].name);
+						// TODO: add a cancel button
 						var button = $('<button/>').text('Upload').on('click', function() {
 							data.context = $('<p/>').text('Uploading').replaceAll($(this));
 							data.submit();
@@ -1484,17 +1484,6 @@
 							}
 						});
 						$('#fileupload').addClass('fileupload-processing');
-						$.ajax({
-							// Uncomment the following to send cross-domain cookies:
-							//xhrFields: {withCredentials: true},
-							url: $('#fileupload').fileupload('option', 'url'),
-							dataType: 'json',
-							context: $('#fileupload')[0]
-						}).always(function () {
-							$(this).removeClass('fileupload-processing');
-						}).done(function (result) {
-							console.log(result);
-						});
 					});
 				</script>
 				</div>
