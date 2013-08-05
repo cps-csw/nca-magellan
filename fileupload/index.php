@@ -11,5 +11,20 @@
  */
 
 error_reporting(E_ALL | E_STRICT);
+// Copied from UploadHandler.
+function get_full_url() {
+	$https = !empty($_SERVER['HTTPS']) && strcasecmp($_SERVER['HTTPS'], 'on') === 0;
+	return
+		($https ? 'https://' : 'http://').
+		(!empty($_SERVER['REMOTE_USER']) ? $_SERVER['REMOTE_USER'].'@' : '').
+		(isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : ($_SERVER['SERVER_NAME'].
+		($https && $_SERVER['SERVER_PORT'] === 443 ||
+		$_SERVER['SERVER_PORT'] === 80 ? '' : ':'.$_SERVER['SERVER_PORT']))).
+		substr($_SERVER['SCRIPT_NAME'],0, strrpos($_SERVER['SCRIPT_NAME'], '/'));
+}
 require('UploadHandler.php');
-$upload_handler = new UploadHandler();
+$upload_handler = new UploadHandler(
+	array(
+		'upload_dir' => dirname(dirname($_SERVER['SCRIPT_FILENAME'])).'/document/',
+		'upload_url' => dirname(get_full_url()).'/document/'));
+

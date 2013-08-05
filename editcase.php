@@ -1441,7 +1441,7 @@
 					{
 						// TODO: add a delete button
 						print('<tr>');
-						print('<td><a href="fileupload/files/' . $row_document['filename'] . '" target="blank" class="btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
+						print('<td><a href="document/' . $row_document['filename'] . '" target="blank" class="btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
 						print('<td>' . $row_document['title'] . '</td>');
 						print('<td>' . $row_document['filename'] . '</td>');
 						print('<td>' . $row_document['date_added'] . '</td>'); // TODO: only date
