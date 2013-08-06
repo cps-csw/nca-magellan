@@ -973,27 +973,30 @@
 				</table>
 
 				<hr />
-				<label id="docsandimages">Documents and Images</label>
+				<div id="docupload">
+				<h4>Documents and Images</h4>
 				<table class="table">
+					<!-- TODO: reduce duplication between this and editcase.php -->
 					<thead>
 					<tr>
 						<th>View</th>
+						<th>Delete</th>
 						<th>Title</th>
 						<th>Filename</th>
-						<th>File Size</th>
 						<th>Date Added</th>
 					</tr>
 					</thead>
 					<tbody>
 					<tr class="warning">
-						<td>&nbsp;</td>
-						<td>&nbsp;</td>
-						<td>&nbsp;</td>
-						<td>&nbsp;</td>
-						<td>&nbsp;</td>
+						<td></td>
+						<td></td>
+						<td><span style="visibility:hidden;">Dummy row</span></td>
+						<td></td>
+						<td></td>
 					</tr>
 					</tbody>
 				</table>
+				</div>
 
 			</div>
 
