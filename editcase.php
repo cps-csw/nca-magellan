@@ -1458,12 +1458,15 @@
 					function addPendingRow(data) {
 						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
 						row.find('.filename').text(data.files[0].name);
-						// TODO: add a cancel button
-						var button = $('<button/>').text('Upload').on('click', function() {
-							data.context = $('<p/>').text('Uploading').replaceAll($(this));
+						var uploadButton = $('<button class="btn"/>').text('Upload').on('click', function() {
+							data.context = $('<p/>').text('Uploading');
+							$(this).closest('td').html(data.context);
 							data.submit();
 						});
-						row.find('.dateadded').html(button);
+						var cancelButton = $('<button class="btn"/>').text('Cancel').on('click', function() {
+							$(this).closest('tr').remove();
+						});
+						row.find('.dateadded').html(uploadButton).append(cancelButton);
 						$('#docupload').find('tbody').append(row);
 					}
 					$(document).ready(function () {
