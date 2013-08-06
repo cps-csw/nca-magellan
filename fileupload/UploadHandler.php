@@ -679,6 +679,23 @@ class UploadHandler
         }
     }
 
+	// dtombs, 06-Aug-2013, added for database access
+	function add_to_database($filename, $title, $caseid, $veteranid)
+	{
+		require '../include/dbpdo.php';
+
+		$stmt = $dbh->prepare(
+			'INSERT INTO document (filename, title, caseid, veteranid) ' .
+			'VALUES (:filename, :title, :caseid, :veteranid)');
+		// Bind the function arguments to the prepared statement arguments.
+		$stmt->bindParam(':filename', $filename);
+		$stmt->bindParam(':title', $title);
+		$stmt->bindParam(':caseid', $caseid);
+		$stmt->bindParam(':veteranid', $veteranid);
+		// And do the insert.
+		$stmt->execute();
+	}
+
     protected function handle_file_upload($uploaded_file, $name, $size, $type, $error,
             $index = null, $content_range = null) {
         $file = new stdClass();
@@ -716,6 +733,9 @@ class UploadHandler
             $file_size = $this->get_file_size($file_path, $append_file);
             if ($file_size === $file->size) {
                 $file->url = $this->get_download_url($file->name);
+				// dtombs, 06-Aug-2013, added for database access per
+				// https://github.com/blueimp/jQuery-File-Upload/wiki/Working-with-databases
+				$this->add_to_database($file->name, 'TODO title', $_REQUEST['case-id'], null);
                 list($img_width, $img_height) = @getimagesize($file_path);
                 if (is_int($img_width) &&
                         preg_match($this->options['inline_file_types'], $file->name)) {
