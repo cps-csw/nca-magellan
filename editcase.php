@@ -1459,6 +1459,10 @@
 					</tbody>
 				</table>
 				<input id="fileupload" type="file" name="files[]" data-url="fileupload/" multiple>
+				<div id="confirm-delete-dialog" title="Are you sure?">
+					<p>Are you sure you want to delete <span id="confirm-delete-filename">the
+						file</span>?</p>
+				</div>
 				<!-- For IE support -->
 				<script src="bootstrap/js/jquery.iframe-transport.js"></script>
 				<script src="bootstrap/js/jquery.fileupload.js"></script>
@@ -1483,14 +1487,22 @@
 						newRow.find('.dateadded').html(uploadButton).append(cancelButton);
 						$('#docupload').find('tbody').append(newRow);
 					}
+					function deleteFile(button)
+					{
+						$.ajax(button.data()).done(function () {button.closest('tr').remove()});
+					}
 					/**
 					 * Event handler for delete buttons.
 					 */
 					function handleDelete(e) {
 						e.preventDefault();
-						// TODO: add a confirmation dialog
 						var button = $(this);
-						$.ajax(button.data()).done(function () {button.closest('tr').remove()});
+						$('#confirm-delete-filename').text(button.closest('tr').find('.filename').text());
+						$('#confirm-delete-dialog').dialog('option', 'buttons', {
+							'Delete': function() { deleteFile(button); $(this).dialog('close'); },
+							'Cancel': function() { $(this).dialog('close'); }
+						});
+						$('#confirm-delete-dialog').dialog('open');
 					}
 					$(document).ready(function () {
 						$('#fileupload').fileupload({
@@ -1525,6 +1537,14 @@
 					});
 					// Hook up delete buttons.
 					$('.files').find('.delete').on('click', handleDelete);
+					// Create delete confirmation dialog.
+					$('#confirm-delete-dialog').dialog({
+						resizable: false,
+						autoOpen: false,
+						modal: true,
+						buttons: {
+						}
+					});
 				</script>
 				</div>
 
