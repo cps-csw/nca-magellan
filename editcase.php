@@ -1456,7 +1456,7 @@
 				<script src="bootstrap/js/jquery.fileupload.js"></script>
 				<script>
 					function addPendingRow(data) {
-						var row = $('<tr><td></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
+						var row = $('<tr><td class="view-cell"><a target="blank" class="btn btn-mini btn-info disabled"><i class="icon-file"></i></a></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
 						row.find('.filename').text(data.files[0].name);
 						var uploadButton = $('<button class="btn"/>').text('Upload').on('click', function() {
 							data.context = $('<p/>').text('Uploading');
@@ -1484,6 +1484,10 @@
 									pad(now.getMonth()+1) + '-' +
 									pad(now.getDate());
 								data.context.text(uploadDate);
+								// Enable the view icon
+								var viewButton = data.context.closest('tr').find('a');
+								viewButton.attr('href', data.result.files[0].url);
+								viewButton.removeClass('disabled');
 							}
 						});
 						$('#fileupload').addClass('fileupload-processing');
