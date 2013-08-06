@@ -1459,9 +1459,18 @@
 					</tbody>
 				</table>
 				<input id="fileupload" type="file" name="files[]" data-url="fileupload/" multiple>
-				<div id="confirm-delete-dialog" title="Are you sure?">
-					<p>Are you sure you want to delete <span id="confirm-delete-filename">the
-						file</span>?</p>
+				<div id="confirm-delete-dialog" class="modal hide">
+					<div class="modal-header">
+						<h3>Are you sure?</h3>
+					</div>
+					<div class="modal-body">
+						<p>Are you sure you want to delete <em id="confirm-delete-filename">the
+							file</em>?</p>
+					</div>
+					<div class="modal-footer">
+						<a href="#" id="confirm-delete-proceed" class="btn btn-danger">Delete</a>
+						<a href="#" data-dismiss="modal" class="btn">Close</a>
+					</div>
 				</div>
 				<!-- For IE support -->
 				<script src="bootstrap/js/jquery.iframe-transport.js"></script>
@@ -1487,6 +1496,9 @@
 						newRow.find('.dateadded').html(uploadButton).append(cancelButton);
 						$('#docupload').find('tbody').append(newRow);
 					}
+					/**
+					 * Deletes the file associated with the given button.
+					 */
 					function deleteFile(button)
 					{
 						$.ajax(button.data()).done(function () {button.closest('tr').remove()});
@@ -1496,13 +1508,17 @@
 					 */
 					function handleDelete(e) {
 						e.preventDefault();
-						var button = $(this);
-						$('#confirm-delete-filename').text(button.closest('tr').find('.filename').text());
-						$('#confirm-delete-dialog').dialog('option', 'buttons', {
-							'Delete': function() { deleteFile(button); $(this).dialog('close'); },
-							'Cancel': function() { $(this).dialog('close'); }
+						var rowButton = $(this);
+						// Set the dialog filename.
+						$('#confirm-delete-filename').text(rowButton.closest('tr').find('.filename').text());
+						$('#confirm-delete-proceed').on('click', function(e) {
+							e.preventDefault();
+							deleteFile(rowButton);
+							// Remove the event handler for next time.
+							$(this).off('click');
+							$('#confirm-delete-dialog').modal('hide');
 						});
-						$('#confirm-delete-dialog').dialog('open');
+						$('#confirm-delete-dialog').modal('show');
 					}
 					$(document).ready(function () {
 						$('#fileupload').fileupload({
@@ -1537,14 +1553,6 @@
 					});
 					// Hook up delete buttons.
 					$('.files').find('.delete').on('click', handleDelete);
-					// Create delete confirmation dialog.
-					$('#confirm-delete-dialog').dialog({
-						resizable: false,
-						autoOpen: false,
-						modal: true,
-						buttons: {
-						}
-					});
 				</script>
 				</div>
 
