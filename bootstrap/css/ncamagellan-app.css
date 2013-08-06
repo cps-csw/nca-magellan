@@ -1,0 +1,4 @@
+/* CSS file for NCA-Magellan */
+
+/* Color the file rows in Documents and Images */
+#docupload tbody tr { background-color: rgb(252, 248, 227) }

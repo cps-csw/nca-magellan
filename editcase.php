@@ -13,6 +13,7 @@
   	<link href="./bootstrap/css/bootstrap.css" rel="stylesheet">
     <link href="./bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
     <link href="./bootstrap/css/jquery-ui-1.10.3.custom.css" rel="stylesheet">
+    <link href="./bootstrap/css/ncamagellan-app.css" rel="stylesheet">
 
   	<style type="text/css">
   		body		{	padding-top: 60px;
@@ -22,8 +23,6 @@
 		.decedent-ssn-error	{	color: red;
 			padding-left: 10px;
 			padding-right: 10px;	}
-		/* Color the file rows in Documents and Images */
-		#docupload tbody tr { background-color: rgb(252, 248, 227) }
   	</style>
   	
 		<!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
