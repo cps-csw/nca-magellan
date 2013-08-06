@@ -47,23 +47,20 @@
 
 		<?php
 		// Variables
+
 			$uid = $_SESSION['user_id'];
 			$uname = $_SESSION['user_name'];
 //			$footername = "Chuck Sylvester";  (deprecated, remove after testing)
 			$cid = $_GET['caseid'];
 			$stid = $_SESSION['station_id'];
-			$calyear = $_GET['y'];
-			$calmonth = $_GET['m'];
+			$calyear = isset($_GET['y']) ? $_GET['y'] : date("Y");
+			$calmonth = isset($_GET['m']) ? $_GET['m'] : date("m");
 			$createdate = date("Y-m-d");
 			$createtime = date("H:i:s", time());
-			$cemetery = $_GET['cem'];
-
-			if(!$calyear) $calyear = date("Y");
-			if(!$calmonth) $calmonth = date("m");
-			
+			$cemetery = isset($_GET['cem']) ? $_GET['cem'] : $stid;
+	
 			if(!$cid) $cid = 0;
-			if(!$cemetery) $cemetery = $stid;
-			
+						
 			if($calmonth == 1)
 			{
 				$prioryear = $calyear - 1;
