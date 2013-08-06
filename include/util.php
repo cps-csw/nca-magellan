@@ -91,3 +91,20 @@ function getCaseGravesite($caseId)
 	return $stmt->fetch();
 }
 
+/**
+ * Returns an array like $_POST but without replacing '.' with '_' as PHP does. See
+ * http://stackoverflow.com/a/1939911/123205
+ */
+function getRealPost()
+{
+	$pairs = explode("&", file_get_contents("php://input"));
+	$vars = array();
+	foreach ($pairs as $pair) {
+		$nv = explode("=", $pair);
+		$name = urldecode($nv[0]);
+		$value = urldecode($nv[1]);
+		$vars[$name] = $value;
+	}
+	return $vars;
+}
+

@@ -13,15 +13,16 @@
   	<link href="./bootstrap/css/bootstrap.css" rel="stylesheet">
     <link href="./bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
     <link href="./bootstrap/css/jquery-ui-1.10.3.custom.css" rel="stylesheet">
+    <link href="./bootstrap/css/ncamagellan-app.css" rel="stylesheet">
 
   	<style type="text/css">
   		body		{	padding-top: 60px;
-  							padding-bottom: 20px;
-  							background-color: <?php print($_SESSION['fav_color']); ?>;	}
-			.submit-error, .decedent-fname-error, .decedent-lname-error,
-			.decedent-ssn-error	{	color: red;
-														padding-left: 10px;
-														padding-right: 10px;	}
+			padding-bottom: 20px;
+			background-color: <?php print($_SESSION['fav_color']); ?>;	}
+		.submit-error, .decedent-fname-error, .decedent-lname-error,
+		.decedent-ssn-error	{	color: red;
+			padding-left: 10px;
+			padding-right: 10px;	}
   	</style>
   	
 		<!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
@@ -267,6 +268,11 @@
 					$sitestatusvalue="Unknown";
 				}
 			}
+
+			// ******************** Get Document Metadata ********************
+			$stmt_document = $dbh->prepare(
+				"SELECT title, filename, DATE_FORMAT(date_added,'%Y-%m-%d') AS date_added FROM document WHERE caseid = ?");
+			$stmt_document->execute(array($cid));
 
 		?>
 
@@ -1412,41 +1418,143 @@
 				</table>
 
 				<hr />
-				<label>Documents and Images</label>
+				<div id="docupload">
+				<h4>Documents and Images</h4>
+<?php
+	// NOTE WELL: this is purely prototype code! It is not designed for security 
+	// or long-term maintenance. It should probably all be re-written before 
+	// anything goes into production.
+	// TODO: Despite the above, we should still add auditing/history.
+?>
 				<table class="table">
 					<thead>
 					<tr>
 						<th>View</th>
+						<th>Delete</th>
 						<th>Title</th>
 						<th>Filename</th>
-						<th>File Size</th>
 						<th>Date Added</th>
 					</tr>
 					</thead>
-					<tbody>
-					<tr class="warning">
-						<td><a href ="./document/NCA_Facts.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>NCA Facts</td>
-						<td>NCA_Facts.pdf</td>
-						<td>72 KB</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr class="warning">
-						<td><a href ="./document/VA40-0247.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>PMC Request Form</td>
-						<td>VA40-0247.pdf</td>
-						<td>564 KB</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr class="warning">
-						<td><a href ="./image/ncalogo-225x225.jpg" target="blank" class="btn btn-mini btn-info "><i class="icon-picture"></i></a></td>
-						<td>NCA Logo</td>
-						<td>ncalogo-225-225.jpg</td>
-						<td>20 KB</td>
-						<td>2013-05-14</td>
-					</tr>
+					<tbody class="files">
+<?php
+					function print_document_row($filename, $title, $date_added)
+					{
+						print('<tr>');
+						print('<td><a href="document/' . $filename . '" target="blank" class="view-link btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
+						print('<td><button class="btn btn-mini btn-danger delete" data-type="DELETE" data-url="fileupload/?file=' . $filename . '"><i class="icon-trash icon-white"></i></button></td>');
+						print('<td><input class="document-title" type="text" name="doctitle-'. $filename . '" value="'. $title . '" /></td>');
+						print('<td class="filename">' . $filename . '</td>');
+						print('<td class="dateadded">' . $date_added . '</td>');
+						print('</tr>');
+					}
+					while ($row_document = $stmt_document->fetch())
+					{
+						print_document_row(
+							$row_document['filename'],
+							$row_document['title'],
+							$row_document['date_added']);
+					}
+?>
 					</tbody>
 				</table>
+				<input id="fileupload" type="file" name="files[]" data-url="fileupload/" multiple>
+				<div id="confirm-delete-dialog" class="modal hide">
+					<div class="modal-header">
+						<h3>Are you sure?</h3>
+					</div>
+					<div class="modal-body">
+						<p>Are you sure you want to delete <em id="confirm-delete-filename">the
+							file</em>?</p>
+					</div>
+					<div class="modal-footer">
+						<a href="#" id="confirm-delete-proceed" class="btn btn-danger">Delete</a>
+						<a href="#" data-dismiss="modal" class="btn">Close</a>
+					</div>
+				</div>
+				<!-- For IE support -->
+				<script src="bootstrap/js/jquery.iframe-transport.js"></script>
+				<script src="bootstrap/js/jquery.fileupload.js"></script>
+				<script>
+					function addPendingRow(data) {
+						// Generate the new row using print_document_row() and modify to avoid 
+						// repetition. Note that print_document_row() is called upon page generation 
+						// and we therefore cannot pass the filename to it.
+						var newRow = $('<?php print_document_row('', '', '')?>');
+						newRow.find('.view-link').addClass('disabled').removeAttr('href');
+						newRow.find('.delete').addClass('disabled').attr('disabled', 'disabled');
+						newRow.find('.filename').text(data.files[0].name);
+						newRow.find('.document-title').val('New Document').attr('disabled', 'disabled');
+						var uploadButton = $('<button class="btn"/>').text('Upload').on('click', function() {
+							data.context = $('<p/>').text('Uploading');
+							$(this).closest('td').html(data.context);
+							data.submit();
+						});
+						var cancelButton = $('<button class="btn"/>').text('Cancel').on('click', function() {
+							$(this).closest('tr').remove();
+						});
+						newRow.find('.dateadded').html(uploadButton).append(cancelButton);
+						$('#docupload').find('tbody').append(newRow);
+					}
+					/**
+					 * Deletes the file associated with the given button.
+					 */
+					function deleteFile(button)
+					{
+						$.ajax(button.data()).done(function () {button.closest('tr').remove()});
+					}
+					/**
+					 * Event handler for delete buttons.
+					 */
+					function handleDelete(e) {
+						e.preventDefault();
+						var rowButton = $(this);
+						// Set the dialog filename.
+						$('#confirm-delete-filename').text(rowButton.closest('tr').find('.filename').text());
+						$('#confirm-delete-proceed').on('click', function(e) {
+							e.preventDefault();
+							deleteFile(rowButton);
+							// Remove the event handler for next time.
+							$(this).off('click');
+							$('#confirm-delete-dialog').modal('hide');
+						});
+						$('#confirm-delete-dialog').modal('show');
+					}
+					$(document).ready(function () {
+						$('#fileupload').fileupload({
+							dataType: 'json',
+							add: function (e, data) {
+								addPendingRow(data);
+							},
+							done: function (e, data) {
+								// Simple function to pad to 2 digits.
+								function pad(n) { return n<10 ? '0'+n : n }
+								var now = new Date();
+								var uploadDate =
+									now.getFullYear() + '-' + 
+									pad(now.getMonth()+1) + '-' +
+									pad(now.getDate());
+								data.context.text(uploadDate);
+								// Update the row.
+								// Note that we only handle 1 file at a time.
+								var file = data.result.files[0];
+								var row = data.context.closest('tr');
+								row.find('.view-link').attr('href', file.url)
+									.removeClass('disabled');
+								row.find('.filename').text(file.name);
+								row.find('.document-title').attr('name', 'doctitle-'+file.name)
+									.removeAttr('disabled');
+								row.find('.delete').data('url', 'fileupload/?file='+file.name)
+									.on('click', handleDelete)
+									.removeClass('disabled').removeAttr('disabled');
+							}
+						});
+						$('#fileupload').addClass('fileupload-processing');
+					});
+					// Hook up delete buttons.
+					$('.files').find('.delete').on('click', handleDelete);
+				</script>
+				</div>
 
 			</div>
 
