@@ -1,3 +1,5 @@
+<?php session_start(); ?>
+
 <!DOCTYPE html>
 <!-- Typical HTML file provided by the Bootstrap Getting Started site -->
 
