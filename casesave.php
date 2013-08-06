@@ -159,6 +159,8 @@
 
 			 		// Include Interment Case Save Include File
 					include "./casesave-inc.php";
+					
+					require "include/util.php";
 
 					// Transaction Type = Edit Case (we have a case id, so we can add a transaction rcord)
 					$transtypecode = "02";
@@ -172,6 +174,28 @@
 					else
 					{
 //						print("Update Query Successful... ");
+					}
+
+					/**** Update document titles ****/
+					function is_doctitle($name)
+					{
+						return strpos($name, 'doctitle-') !== FALSE;
+					}
+					function strip_doctitle($name)
+					{
+						return substr($name, strlen('doctitle-'));
+					}
+					// Note that we have to use getRealPost() because PHP replaces '.' with '_' in 
+					// $_POST.
+					foreach (getRealPost() as $key => $value)
+					{
+						if (is_doctitle($key))
+						{
+							$filename = strip_doctitle($key);
+							// TODO: ugly stop-gap, port to PDO.
+							$result = mysql_query("UPDATE document SET title = '" . $value . "' WHERE filename = '" . $filename . "'");
+							print('<!-- Updated doc ' . $filename . ' title to ' . $value . ' -->');
+						}
 					}
 
 					// **************************** Log Case Transaction ********************

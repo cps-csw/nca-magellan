@@ -735,7 +735,7 @@ class UploadHandler
                 $file->url = $this->get_download_url($file->name);
 				// dtombs, 06-Aug-2013, added for database access per
 				// https://github.com/blueimp/jQuery-File-Upload/wiki/Working-with-databases
-				$this->add_to_database($file->name, 'TODO title', $_REQUEST['case-id'], null);
+				$this->add_to_database($file->name, 'New Document', $_REQUEST['case-id'], null);
                 list($img_width, $img_height) = @getimagesize($file_path);
                 if (is_int($img_width) &&
                         preg_match($this->options['inline_file_types'], $file->name)) {

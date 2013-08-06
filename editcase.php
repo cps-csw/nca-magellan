@@ -1425,6 +1425,7 @@
 	// NOTE WELL: this is purely prototype code! It is not designed for security 
 	// or long-term maintenance. It should probably all be re-written before 
 	// anything goes into production.
+	// TODO: Despite the above, we should still add auditing/history.
 ?>
 				<table class="table">
 					<thead>
@@ -1443,7 +1444,7 @@
 						print('<tr>');
 						print('<td><a href="document/' . $filename . '" target="blank" class="view-link btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
 						print('<td><button class="btn btn-mini btn-danger delete" data-type="DELETE" data-url="fileupload/?file=' . $filename . '"><i class="icon-trash icon-white"></i></button></td>');
-						print('<td class="document-title">' . $title . '</td>');
+						print('<td><input class="document-title" type="text" name="doctitle-'. $filename . '" value="'. $title . '" /></td>');
 						print('<td class="filename">' . $filename . '</td>');
 						print('<td class="dateadded">' . $date_added . '</td>');
 						print('</tr>');
@@ -1471,6 +1472,7 @@
 						newRow.find('.view-link').addClass('disabled').removeAttr('href');
 						newRow.find('.delete').addClass('disabled').attr('disabled', 'disabled');
 						newRow.find('.filename').text(data.files[0].name);
+						newRow.find('.document-title').val('New Document').attr('disabled', 'disabled');
 						var uploadButton = $('<button class="btn"/>').text('Upload').on('click', function() {
 							data.context = $('<p/>').text('Uploading');
 							$(this).closest('td').html(data.context);
@@ -1513,7 +1515,8 @@
 								row.find('.view-link').attr('href', file.url)
 									.removeClass('disabled');
 								row.find('.filename').text(file.name);
-								row.find('.document-title').text('New Document');
+								row.find('.document-title').attr('name', 'doctitle-'+file.name)
+									.removeAttr('disabled');
 								row.find('.delete').data('url', 'fileupload/?file='+file.name)
 									.on('click', handleDelete)
 									.removeClass('disabled').removeAttr('disabled');
