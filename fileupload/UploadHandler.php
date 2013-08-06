@@ -972,6 +972,20 @@ class UploadHandler
         );
     }
 
+	/**
+	 * Deletes the given file from the NCA-Magellan database. dtombs, 06-Aug-2013 added.
+	 * @return TRUE on success, FALSE on failure.
+	 */
+	function delete_from_database($filename)
+	{
+		require '../include/dbpdo.php';
+
+		// Note: LIMIT 1 should be redundant because filename is a primary key, but don't 
+		// make that assumption.
+		$stmt = $dbh->prepare('DELETE FROM document WHERE filename = ? LIMIT 1');
+		return $stmt->execute(array($filename));
+	}
+
     public function delete($print_response = true) {
         $file_name = $this->get_file_name_param();
         $file_path = $this->get_upload_path($file_name);
@@ -985,6 +999,8 @@ class UploadHandler
                     }
                 }
             }
+			// dtombs, 06-Aug-2013 added.
+			$this->delete_from_database($file_name);
         }
         return $this->generate_response(array('success' => $success), $print_response);
     }

@@ -1430,22 +1430,30 @@
 					<thead>
 					<tr>
 						<th>View</th>
+						<th>Delete</th>
 						<th>Title</th>
 						<th>Filename</th>
 						<th>Date Added</th>
 					</tr>
 					</thead>
-					<tbody>
+					<tbody class="files">
 <?php
+					function print_document_row($filename, $title, $date_added)
+					{
+						print('<tr>');
+						print('<td><a href="document/' . $filename . '" target="blank" class="view-link btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
+						print('<td><button class="btn btn-mini btn-danger delete" data-type="DELETE" data-url="fileupload/?file=' . $filename . '"><i class="icon-trash icon-white"></i></button></td>');
+						print('<td class="document-title">' . $title . '</td>');
+						print('<td class="filename">' . $filename . '</td>');
+						print('<td class="dateadded">' . $date_added . '</td>');
+						print('</tr>');
+					}
 					while ($row_document = $stmt_document->fetch())
 					{
-						// TODO: add a delete button
-						print('<tr>');
-						print('<td><a href="document/' . $row_document['filename'] . '" target="blank" class="btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
-						print('<td>' . $row_document['title'] . '</td>');
-						print('<td>' . $row_document['filename'] . '</td>');
-						print('<td>' . $row_document['date_added'] . '</td>'); // TODO: only date
-						print('</tr>');
+						print_document_row(
+							$row_document['filename'],
+							$row_document['title'],
+							$row_document['date_added']);
 					}
 ?>
 					</tbody>
@@ -1456,8 +1464,13 @@
 				<script src="bootstrap/js/jquery.fileupload.js"></script>
 				<script>
 					function addPendingRow(data) {
-						var row = $('<tr><td class="view-cell"><a target="blank" class="btn btn-mini btn-info disabled"><i class="icon-file"></i></a></td><td></td><td class="filename"></td><td class="dateadded"></td></tr>');
-						row.find('.filename').text(data.files[0].name);
+						// Generate the new row using print_document_row() and modify to avoid 
+						// repetition. Note that print_document_row() is called upon page generation 
+						// and we therefore cannot pass the filename to it.
+						var newRow = $('<?php print_document_row('', '', '')?>');
+						newRow.find('.view-link').addClass('disabled').removeAttr('href');
+						newRow.find('.delete').addClass('disabled').attr('disabled', 'disabled');
+						newRow.find('.filename').text(data.files[0].name);
 						var uploadButton = $('<button class="btn"/>').text('Upload').on('click', function() {
 							data.context = $('<p/>').text('Uploading');
 							$(this).closest('td').html(data.context);
@@ -1466,8 +1479,17 @@
 						var cancelButton = $('<button class="btn"/>').text('Cancel').on('click', function() {
 							$(this).closest('tr').remove();
 						});
-						row.find('.dateadded').html(uploadButton).append(cancelButton);
-						$('#docupload').find('tbody').append(row);
+						newRow.find('.dateadded').html(uploadButton).append(cancelButton);
+						$('#docupload').find('tbody').append(newRow);
+					}
+					/**
+					 * Event handler for delete buttons.
+					 */
+					function handleDelete(e) {
+						e.preventDefault();
+						// TODO: add a confirmation dialog
+						var button = $(this);
+						$.ajax(button.data()).done(function () {button.closest('tr').remove()});
 					}
 					$(document).ready(function () {
 						$('#fileupload').fileupload({
@@ -1484,14 +1506,23 @@
 									pad(now.getMonth()+1) + '-' +
 									pad(now.getDate());
 								data.context.text(uploadDate);
-								// Enable the view icon
-								var viewButton = data.context.closest('tr').find('a');
-								viewButton.attr('href', data.result.files[0].url);
-								viewButton.removeClass('disabled');
+								// Update the row.
+								// Note that we only handle 1 file at a time.
+								var file = data.result.files[0];
+								var row = data.context.closest('tr');
+								row.find('.view-link').attr('href', file.url)
+									.removeClass('disabled');
+								row.find('.filename').text(file.name);
+								row.find('.document-title').text('New Document');
+								row.find('.delete').data('url', 'fileupload/?file='+file.name)
+									.on('click', handleDelete)
+									.removeClass('disabled').removeAttr('disabled');
 							}
 						});
 						$('#fileupload').addClass('fileupload-processing');
 					});
+					// Hook up delete buttons.
+					$('.files').find('.delete').on('click', handleDelete);
 				</script>
 				</div>
 
