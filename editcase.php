@@ -1427,22 +1427,6 @@ include "include/document_management_table.php";
 				<div id="docupload">
 <?php
 					document_table_start_snippet();
-
-					// NOTE WELL: this is purely prototype code! It is not designed for security 
-					// or long-term maintenance. It should probably all be re-written before 
-					// anything goes into production.
-					// TODO: Despite the above, we should still add auditing/history.
-
-					function print_document_row($filename, $title, $date_added)
-					{
-						print('<tr>');
-						print('<td><a href="document/' . $filename . '" target="blank" class="view-link btn btn-mini btn-info"><i class="icon-file"></i></a></td>');
-						print('<td><button class="btn btn-mini btn-danger delete" data-type="DELETE" data-url="fileupload/?file=' . $filename . '"><i class="icon-trash icon-white"></i></button></td>');
-						print('<td><input class="document-title" type="text" name="doctitle-'. $filename . '" value="'. $title . '" /></td>');
-						print('<td class="filename">' . $filename . '</td>');
-						print('<td class="dateadded">' . $date_added . '</td>');
-						print('</tr>');
-					}
 					while ($row_document = $stmt_document->fetch())
 					{
 						print_document_row(

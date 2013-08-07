@@ -12,6 +12,7 @@
     <!-- Le styles -->
     <link rel="stylesheet" href="./bootstrap/css/bootstrap.css" media="screen">
     <link href="./bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
+    <link href="./bootstrap/css/ncamagellan-app.css" rel="stylesheet">
   
   	<style type="text/css">
   		body	{	padding-top: 60px;
@@ -26,11 +27,17 @@
   	
   </head>
   <body>
-		<!-- Check for valid session -->
-		<?php include "./session-inc.php"; ?>
 
- 		<!-- Include Menu Template Code from Include File -->
-		<?php include "./menu-case-inc.php"; ?>
+<?php
+// Check for valid session
+include "./session-inc.php";
+
+// Include Menu Template Code from Include File
+include "./menu-case-inc.php";
+
+// Include document management snippets
+include "include/document_management_table.php";
+?>
 
     <!-- jQuery and Bootstrap js Scripts -->
     <script src="http://code.jquery.com/jquery.js"></script>
@@ -314,7 +321,7 @@
 						<td>
 							<a href="#" id="tooltip-vet-mvi" rel="popover"><label class="label">Master Veteran Index</label></a>
 							<p>
-								<input type="text" class="span3 name="veteran-mvi-id" value="(auto generated)" disabled>
+								<input type="text" class="span3" name="veteran-mvi-id" value="(auto generated)" disabled>
 							</p>
 						</td>
 						<td>
@@ -716,41 +723,16 @@
 				</table>
 
 				<hr />
-				<label>Documents and Images</label>
-				<table class="table">
-					<thead>
-					<tr>
-						<th>View</th>
-						<th>Title</th>
-						<th>Filename</th>
-						<th>File Size</th>
-						<th>Date Added</th>
-					</tr>
-					</thead>
-					<tbody>
-					<tr class="warning">
-						<td><a href ="./document/NCA_Facts.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>NCA Facts</td>
-						<td>NCA_Facts.pdf</td>
-						<td>72 KB</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr class="warning">
-						<td><a href ="./document/VA40-0247.pdf" target="blank" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>PMC Request Form</td>
-						<td>VA40-0247.pdf</td>
-						<td>564 KB</td>
-						<td>2013-05-10</td>
-					</tr>
-					<tr class="warning">
-						<td><a href ="./image/ncalogo-225x225.jpg" target="blank" class="btn btn-mini btn-info "><i class="icon-picture"></i></a></td>
-						<td>NCA Logo</td>
-						<td>ncalogo-225-225.jpg</td>
-						<td>20 KB</td>
-						<td>2013-05-14</td>
-					</tr>
-					</tbody>
-				</table>
+				<div id="docupload">
+<?php
+				document_table_start_snippet();
+				// Just dummy data for now.
+				print_document_row('NCA_Facts.pdf', 'NCA Facts', '2013-05-10');
+				print_document_row('VA40-0247.pdf', 'PMC Request Form', '2013-05-10');
+				print_document_row('ncalogo-225x225.jpg', 'NCA Logo', '2013-05-14');
+				document_table_end_snippet();
+?>
+				</div>
 
 			</div>
 			
