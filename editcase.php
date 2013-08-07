@@ -1547,6 +1547,9 @@
 								row.find('.delete').data('url', 'fileupload/?file='+file.name)
 									.on('click', handleDelete)
 									.removeClass('disabled').removeAttr('disabled');
+							},
+							fail: function (e, data) {
+								data.context.text('Upload failed (' + data.errorThrown + ').');
 							}
 						});
 						$('#fileupload').addClass('fileupload-processing');
