@@ -13,6 +13,7 @@
   	<link href="./bootstrap/css/bootstrap.css" rel="stylesheet">
     <link href="./bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
     <link href="./bootstrap/css/jquery-ui-1.10.3.custom.css" rel="stylesheet">
+    <link href="./bootstrap/css/ncamagellan-app.css" rel="stylesheet">
 
   	<style type="text/css">
   		body		{	padding-top: 60px;
@@ -38,11 +39,18 @@
   	
   </head>
   <body>
-		<!-- Check for valid session -->
-		<?php include "./session-inc.php"; ?>
 
- 		<!-- Include Menu Template Code from Include File -->
-		<?php include "./menu-case-inc.php"; ?>
+<?php
+
+// Check for valid session
+include "./session-inc.php";
+
+// Include Menu Template Code from Include File
+include "./menu-case-inc.php";
+
+// Include document management snippets
+include "include/document_management_table.php";
+?>
 
     <!-- jQuery and Bootstrap js Scripts -->
     <script src="./bootstrap/js/jquery191.js"></script>
@@ -974,30 +982,17 @@
 
 				<hr />
 				<div id="docupload">
-				<h4>Documents and Images</h4>
-				<table class="table">
-					<!-- TODO: reduce duplication between this and editcase.php -->
-					<thead>
+				<?php document_table_start_snippet(); ?>
 					<tr>
-						<th>View</th>
-						<th>Delete</th>
-						<th>Title</th>
-						<th>Filename</th>
-						<th>Date Added</th>
-					</tr>
-					</thead>
-					<tbody>
-					<tr class="warning">
 						<td></td>
 						<td></td>
 						<td><span style="visibility:hidden;">Dummy row</span></td>
 						<td></td>
 						<td></td>
 					</tr>
-					</tbody>
-				</table>
-				</div>
+				<?php document_table_end_snippet(); ?>
 
+				</div>
 			</div>
 
 			<!-- *********************** Form Actions *************************** -->
