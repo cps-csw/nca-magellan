@@ -12,6 +12,7 @@
     <!-- Le styles -->
     <link rel="stylesheet" href="./bootstrap/css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="./bootstrap/css/bootstrap-responsive.css" media="screen">
+    <link href="./bootstrap/css/ncamagellan-app.css" rel="stylesheet">
     
   	<style type="text/css">
   		body	{	padding-top: 60px;
@@ -26,11 +27,18 @@
   	
   </head>
   <body>
-		<!-- Check for valid session -->
-		<?php include "./session-inc.php"; ?>
 
- 		<!-- Include Menu Template Code from Include File -->
-		<?php include "./menu-case-inc.php"; ?>
+<?php
+
+// Check for valid session
+include "./session-inc.php";
+
+// Include Menu Template Code from Include File
+include "./menu-case-inc.php";
+
+// Include document management snippets
+include "include/document_management_table.php";
+?>
 
     <!-- jQuery and Bootstrap js Scripts -->
     <script src="http://code.jquery.com/jquery.js"></script>
@@ -180,7 +188,7 @@
 						<td>
 							<label class="label">Master Veteran Index ID</label>
 							<p>
-								<input type="text" class="span3 name="veteran-mvi-id" value="(auto generated)" disabled>
+								<input type="text" class="span3" name="veteran-mvi-id" value="(auto generated)" disabled>
 							</p>
 						</td>
 						<td>
@@ -555,27 +563,18 @@
 				</table>
 
 				<hr />
-				<label>Documents and Images</label>
-				<table class="table">
-					<thead>
+				<div id="docupload">
+				<?php document_table_start_snippet(); ?>
 					<tr>
-						<th>View</th>
-						<th>Title</th>
-						<th>Filename</th>
-						<th>File Size</th>
-						<th>Date Added</th>
+						<td></td>
+						<td></td>
+						<td><span style="visibility:hidden;">Dummy row</span></td>
+						<td></td>
+						<td></td>
 					</tr>
-					</thead>
-					<tbody>
-					<tr class="warning">
-						<td><a href ="#" class="btn btn-mini btn-info "><i class="icon-file"></i></a></td>
-						<td>(unassigned)</td>
-						<td>(unassigned)</td>
-						<td>(unassigned)</td>
-						<td>(unassigned)</td>
-					</tr>
-					</tbody>
-				</table>
+				<?php document_table_end_snippet(); ?>
+
+				</div>
 
 			</div>
 
